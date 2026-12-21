@@ -1,0 +1,104 @@
+{
+  "version": "1.0.0",
+  "policy_version": "v2.5.2-dry",
+  "runtimes": {
+    "antigravity": {
+      "allowed_scopes": ["mem", "ipc", "fs", "devtools", "distill", "exec"],
+      "max_impact_without_approval": "reversible_edit",
+      "can_authoritative_commit": false
+    },
+    "opencode": {
+      "allowed_scopes": ["mem", "ipc", "fs", "devtools", "distill", "exec"],
+      "max_impact_without_approval": "reversible_edit",
+      "can_authoritative_commit": false
+    },
+    "claude": {
+      "allowed_scopes": ["mem", "ipc", "fs", "devtools", "distill", "exec"],
+      "max_impact_without_approval": "reversible_edit",
+      "can_authoritative_commit": false
+    },
+    "research_suit": {
+      "allowed_scopes": ["mem", "ipc", "distill"],
+      "max_impact_without_approval": "ordinary_read",
+      "can_authoritative_commit": false
+    }
+  },
+  "data_planes": {
+    "mem": {
+      "owner": "system",
+      "reader": ["antigravity", "opencode", "claude", "research_suit"],
+      "writer": ["antigravity", "opencode", "claude"],
+      "authoritative_committer": ["operator"],
+      "ttl_s": null
+    },
+    "ipc": {
+      "owner": "sender_runtime",
+      "reader": ["antigravity", "opencode", "claude", "research_suit"],
+      "writer": ["antigravity", "opencode", "claude"],
+      "authoritative_committer": ["sender_runtime"],
+      "ttl_s": 86400
+    },
+    "fs": {
+      "owner": "workspace_root",
+      "reader": ["antigravity", "opencode", "claude"],
+      "writer": ["antigravity", "opencode", "claude"],
+      "authoritative_committer": ["operator"],
+      "ttl_s": null
+    },
+    "scratch": {
+      "owner": "(runtime, session_id)",
+      "reader": ["owner_only"],
+      "writer": ["owner_only"],
+      "authoritative_committer": ["owner_only"],
+      "ttl_s": 3600
+    },
+    "out_id": {
+      "owner": "(runtime, session_id)",
+      "reader": ["owner_only"],
+      "writer": ["system"],
+      "authoritative_committer": ["system"],
+      "ttl_s": 3600
+    }
+  },
+  "operations": {
+    "mem.search": {"plane": "mem", "impact": "ordinary_read", "narrow_verb": true, "trusted": true, "writable": false},
+    "mem.read": {"plane": "mem", "impact": "ordinary_read", "narrow_verb": true, "trusted": true, "writable": false},
+    "mem.recall_chain": {"plane": "mem", "impact": "ordinary_read", "narrow_verb": true, "trusted": true, "writable": false},
+    "mem.write_propose": {"plane": "mem", "impact": "reversible_edit", "narrow_verb": true, "trusted": true, "writable": true},
+    "mem.write_authoritative": {"plane": "mem", "impact": "irreversible", "narrow_verb": false, "trusted": true, "writable": true, "requires_approval": true},
+    "mem.scratch_set": {"plane": "scratch", "impact": "reversible_edit", "narrow_verb": false, "trusted": true, "writable": true},
+    "mem.scratch_get": {"plane": "scratch", "impact": "sensitive_read", "narrow_verb": false, "trusted": true, "writable": false},
+    "mem.read_slice": {"plane": "out_id", "impact": "ordinary_read", "narrow_verb": false, "trusted": true, "writable": false},
+    "mem.get_mutation_status": {"plane": "mem", "impact": "ordinary_read", "narrow_verb": true, "trusted": true, "writable": false},
+    "ipc.unread": {"plane": "ipc", "impact": "ordinary_read", "narrow_verb": true, "trusted": true, "writable": false},
+    "ipc.read": {"plane": "ipc", "impact": "ordinary_read", "narrow_verb": true, "trusted": true, "writable": false},
+    "ipc.post": {"plane": "ipc", "impact": "reversible_edit", "narrow_verb": true, "trusted": true, "writable": true},
+    "ipc.lock": {"plane": "ipc", "impact": "reversible_edit", "narrow_verb": true, "trusted": true, "writable": true},
+    "fs.read": {"plane": "fs", "impact": "ordinary_read", "narrow_verb": false, "trusted": true, "writable": false},
+    "fs.read_slice": {"plane": "fs", "impact": "ordinary_read", "narrow_verb": false, "trusted": true, "writable": false},
+    "fs.outline": {"plane": "fs", "impact": "ordinary_read", "narrow_verb": false, "trusted": true, "writable": false},
+    "fs.read_many": {"plane": "fs", "impact": "ordinary_read", "narrow_verb": false, "trusted": true, "writable": false},
+    "fs.list_compact": {"plane": "fs", "impact": "ordinary_read", "narrow_verb": false, "trusted": true, "writable": false},
+    "fs.grep_compact": {"plane": "fs", "impact": "ordinary_read", "narrow_verb": false, "trusted": true, "writable": false},
+    "fs.diff": {"plane": "fs", "impact": "ordinary_read", "narrow_verb": false, "trusted": true, "writable": false},
+    "fs.apply": {"plane": "fs", "impact": "reversible_edit", "narrow_verb": false, "trusted": true, "writable": true},
+    "fs.verify": {"plane": "fs", "impact": "ordinary_read", "narrow_verb": false, "trusted": true, "writable": false},
+    "distill": {"plane": "distill", "impact": "ordinary_read", "narrow_verb": true, "trusted": false, "writable": false},
+    "devtools.ast_grep": {
+      "plane": "devtools",
+      "impact": "ordinary_read",
+      "narrow_verb": false,
+      "trusted": true,
+      "writable": false,
+      "profile": {"read_scope": "workspace", "write_scope": "none", "subprocess": true, "loads_repo_config": false, "network": false, "timeout_s": 15}
+    },
+    "devtools.semgrep": {
+      "plane": "devtools",
+      "impact": "ordinary_read",
+      "narrow_verb": false,
+      "trusted": false,
+      "writable": false,
+      "profile": {"read_scope": "workspace", "write_scope": "none", "subprocess": true, "loads_repo_config": true, "network": false, "timeout_s": 30}
+    }
+  }
+}
