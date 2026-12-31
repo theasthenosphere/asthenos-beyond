@@ -45,8 +45,9 @@ Code Mode tools:
 - `mcp` (FastMCP stdio server), `numpy`
 - Optional: `bwrap` for sandboxed `execute()`; `systemd-run --user` for cgroup
   limits (`MemoryMax=256M`, `TasksMax=32`)
-- Optional: `samia` package for live memory search; without it the server uses
-  the dry state store
+- Optional: [STAM/TIDE](https://github.com/theasthenosphere/stam-tide) for live
+  memory search; without it the server uses the dry state store. Its distribution
+  and import package are currently named `samia` for compatibility.
 - Optional: `tokenizers` plus a GEODE embed bundle for `geode_shadow.py`
 
 ## Run
@@ -61,13 +62,20 @@ The server reads configuration from the environment:
 - `ASTHENOS_SESSION_ID` — session id (default `shadow_<runtime>`)
 - `ASTHENOS_WORKSPACE` — workspace root (default current directory)
 - `ASTHENOS_DRY_DB` — dry state SQLite path
-- `ASTHENOS_DRY_LIVE_SAMIA` — `1` to enable live `samia` backend when installed
+- `ASTHENOS_DRY_LIVE_STAM_TIDE` — `1` enables the live STAM/TIDE backend
+  when installed; defaults to `1` if neither this nor the legacy
+  `ASTHENOS_DRY_LIVE_SAMIA` is set. The older variable remains supported.
+  Conflicting enable/disable values are rejected.
 - `ASTHENOS_SHADOW_MODE` — `1` enables shadow-mode behavior
 - `ASTHENOS_GEODE_MODE` — `off` (default), `shadow`, or `primary`
 - `ASTHENOS_GEODE_BUNDLE` — GEODE embed bundle directory
 - `ASTHENOS_GEODE_SHADOW_DIR` — shadow index directory
 - `ASTHENOS_MEMORY_DIR`, `ASTHENOS_MEMORY_TOOLS`, `ASTHENOS_COLLAB_PY` — optional
   paths for live memory and IPC backends
+
+The Python constructor keyword `use_live_samia` and result backend tags
+`samia_live` and `samia_live+geode_c` are retained wire/API identifiers for
+existing clients, not project branding.
 - `ASTHENOS_AGENTS_MD` — optional rule file used by `rule_slicer.py`
 
 ## Tests

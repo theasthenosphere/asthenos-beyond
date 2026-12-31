@@ -88,6 +88,7 @@ result({"m1": m1["id"], "hits": len(m2["hits"]), "post_id": p1["id"]})
         live_mem1 = live_broker.call_verb("mem.search", {"query": "crucible", "top_k": 3})
         cold_ms = (time.monotonic() - t0) * 1000
         t0 = time.monotonic()
+        # Historical query retained for comparable benchmark results.
         live_mem2 = live_broker.call_verb("mem.search", {"query": "ubeloer", "top_k": 3})
         warm_ms = (time.monotonic() - t0) * 1000
         print("\n=== 6. LIVE STAM/TIDE SHADOW CALL (cold vs warm mem.search top_k=3) ===")

@@ -33,8 +33,8 @@ SLICE_RULES: List[Tuple[str, re.Pattern[str]]] = [
     ("bbq-engine.md", re.compile(r"DinnerBell-BBQ-Dev|dppr_cuda|engine_bridge", re.I)),
     ("hid-bridge.md", re.compile(r"hid_bridge|hid_shot|asthenos_hid\.sock", re.I)),
     ("loer-directives.md", re.compile(r"\.loer\b|loer_runtime|echelon|warrior", re.I)),
-    ("physics-scripts.md", re.compile(r"physics|geode|samia|t2t|wavelet|ising", re.I)),
-    ("crucible-discipline.md", re.compile(r"ubeloer|crucible|bootstrap/tests|compiler|codegen|security|audit|auth", re.I)),
+    ("physics-scripts.md", re.compile(r"physics|geode|samia|stam[-_/]tide|t2t|wavelet|ising", re.I)),
+    ("crucible-discipline.md", re.compile(r"ubeloer|mantle|sigil|anvil|crucible|bootstrap/tests|compiler|codegen|security|audit|auth", re.I)),
     ("workspace-layout.md", re.compile(r"git clone|\bclone\b|scratch|worktree|Workspace/|\brepos?\b|reorgani[sz]e", re.I)),
 ]
 
@@ -72,7 +72,7 @@ def main() -> None:
         ("1. Ordinary Asthenosphere doc edit", ["docs/HARNESS_V2.md"], "", False),
         ("2. DinnerBell BBQ edit", ["Desktop/DinnerBell-BBQ-Dev/src/engine/dppr_cuda.cu"], "", False),
         ("3. HID Bridge edit", ["Asthenosphere/tools/hid_bridge/hid_bridge.py"], "", False),
-        ("4. UBELoER compiler + Crucible", ["opencode-projects/ubeloer/bootstrap/encoder.ub"], "", False),
+        ("4. Mantle compiler + Crucible", ["mantle/mantle_primitives/self_compiler/bootstrap/encoder.ub"], "", False),
         ("5. Opaque bash/execute (no paths)", [], "python3 unknown_script.py", True),
     ]
 

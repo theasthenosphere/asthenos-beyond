@@ -16,5 +16,5 @@ limitations under the License.
 Optional dependencies (not bundled):
 - MCP Python SDK (MIT)
 - NumPy (BSD-3-Clause)
-- samia (Apache-2.0)
+- STAM/TIDE (distribution `samia`, Apache-2.0)
 - tokenizers (Apache-2.0)

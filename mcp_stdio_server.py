@@ -139,12 +139,21 @@ VERB_MAP = {
 }
 
 
+def use_live_stam_tide() -> bool:
+    """Canonical setting, with the existing setting's exact legacy semantics."""
+    current = os.environ.get("ASTHENOS_DRY_LIVE_STAM_TIDE")
+    legacy = os.environ.get("ASTHENOS_DRY_LIVE_SAMIA")
+    if current is not None and legacy is not None and (current == "1") != (legacy == "1"):
+        raise ValueError("Conflicting live STAM/TIDE settings")
+    return (current if current is not None else legacy if legacy is not None else "1") == "1"
+
+
 def main() -> None:
     runtime = os.environ.get("ASTHENOS_RUNTIME", "antigravity")
     session_id = os.environ.get("ASTHENOS_SESSION_ID", f"shadow_{runtime}")
     ws = Path(os.environ.get("ASTHENOS_WORKSPACE", os.getcwd()))
     state_db = Path(os.environ.get("ASTHENOS_DRY_DB", "/tmp/asthenos_beyond/telemetry.db"))
-    use_live = os.environ.get("ASTHENOS_DRY_LIVE_SAMIA", "1") == "1"
+    use_live = use_live_stam_tide()
     shadow_mode = os.environ.get("ASTHENOS_SHADOW_MODE", "0") == "1"
 
     broker = ParentMCPBroker(

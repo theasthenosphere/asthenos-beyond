@@ -13,7 +13,7 @@ from code_mode_mcp import ParentMCPBroker
 MANIFEST = Path(__file__).parent / "manifest.json"
 QUERIES = [
     "crucible verification",
-    "ubeloer abi",
+    "ubeloer abi",  # historical query retained for comparable benchmark results
     "opencode v2 harness",
     "hid bridge checksum",
     "int2 trbe quantization",
@@ -22,7 +22,7 @@ QUERIES = [
 
 def main() -> None:
     samia = _try_load_samia()
-    assert samia is not None, "samia_live unavailable"
+    assert samia is not None, "STAM/TIDE live backend unavailable (samia_live)"
 
     with tempfile.TemporaryDirectory(prefix="ret3_") as tmpd:
         root = Path(tmpd) / "ws"
